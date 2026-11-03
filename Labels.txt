@@ -19,6 +19,8 @@ aspera
 asperaconnect
 atlassiancompanion
 audacity
+audacity3
+audacity4
 autodmg
 autopkgr
 azuredatastudio

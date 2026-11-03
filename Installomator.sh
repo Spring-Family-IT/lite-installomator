@@ -364,7 +364,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.12-lite"
-VERSIONDATE="2026-09-29"
+VERSIONDATE="2026-10-23"
 
 # MARK: Functions
 
@@ -1805,14 +1805,24 @@ atlassiancompanion)
     expectedTeamID="UPXU4CQZ5P"
     ;;
 
-audacity)
+audacity|\
+audacity3)
     name="Audacity"
     type="dmg"
-    archiveName="audacity-macOS-[0-9.]*-universal.dmg"
-    downloadURL=$(downloadURLFromGit audacity audacity)
-    appNewVersion=$(versionFromGit audacity audacity)
-    appCustomVersion(){ defaults read "/Applications/Audacity.app/Contents/Info.plist" CFBundleVersion | cut -d '.' -f 1-3 }
-    expectedTeamID="AWEYX923UX"
+    releaseData=$(curl -fsL "https://api.github.com/repos/audacity/audacity/releases?per_page=100")
+    downloadURL=$(printf '%s\n' "$releaseData" | awk -F '"' '/"browser_download_url":/ && /audacity-macOS-3\.[0-9]+\.[0-9]+-universal\.dmg/ && url == "" { url=$4 } END { print url }')
+    appNewVersion=$(printf '%s\n' "$downloadURL" | sed -E 's|.*/audacity-macOS-([0-9]+(\.[0-9]+)+)-universal\.dmg$|\1.0|')
+    expectedTeamID="6EPAF2X3PR"
+    ;;
+audacity4)
+    name="Audacity"
+    appName="Audacity 4.app"
+    type="dmg"
+    archiveName="Audacity4.dmg"
+    releaseData=$(curl -fsL "https://api.github.com/repos/audacity/audacity/releases?per_page=100")
+    downloadURL=$(printf '%s\n' "$releaseData" | awk -F '"' '/"browser_download_url":/ && /audacity-macOS-4\.[0-9]+\.[0-9]+-universal\.dmg/ && url == "" { url=$4 } END { print url }')
+    appNewVersion=$(printf '%s\n' "$downloadURL" | sed -E 's|.*/audacity-macOS-([0-9]+(\.[0-9]+)+)-universal\.dmg$|\1|')
+    expectedTeamID="6EPAF2X3PR"
     ;;
 autodmg)
     # credit: Mischa van der Bent (@mischavdbent)
