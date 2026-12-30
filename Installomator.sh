@@ -364,7 +364,7 @@ if [[ $(/usr/bin/arch) == "arm64" ]]; then
     fi
 fi
 VERSION="10.12-lite"
-VERSIONDATE="2026-10-23"
+VERSIONDATE="2026-12-30"
 
 # MARK: Functions
 
@@ -4107,12 +4107,10 @@ teamviewer)
     expectedTeamID="H7UGFBUGV6"
     ;;
 teamviewerqs)
-    # credit: Søren Theilgaard (@theilgaard)
     name="TeamViewerQS"
     type="dmg"
     downloadURL="https://download.teamviewer.com/download/TeamViewerQS.dmg"
-    appNewVersion=$(curl -fs "https://www.teamviewer.com/en/download/macos/" | grep "Current version" | awk -F': ' '{ print $2 }' | sed 's/<[^>]*>//g')
-    appName="TeamViewerQS.app"
+    appNewVersion=$(curl -fsL "https://www.teamviewer.com/en/download/portal/macos/" | grep -oE "Current version<\!--.*-->[0-9]+.[0-9]+.[0-9]+" | grep -oE "[0-9]+.[0-9]+.[0-9]+")
     expectedTeamID="H7UGFBUGV6"
     ;;
 theunarchiver)
