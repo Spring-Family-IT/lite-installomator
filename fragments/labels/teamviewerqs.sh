@@ -1,9 +1,7 @@
 teamviewerqs)
-    # credit: Søren Theilgaard (@theilgaard)
     name="TeamViewerQS"
     type="dmg"
     downloadURL="https://download.teamviewer.com/download/TeamViewerQS.dmg"
-    appNewVersion=$(curl -fs "https://www.teamviewer.com/en/download/macos/" | grep "Current version" | awk -F': ' '{ print $2 }' | sed 's/<[^>]*>//g')
-    appName="TeamViewerQS.app"
+    appNewVersion=$(curl -fsL "https://www.teamviewer.com/en/download/portal/macos/" | grep -oE "Current version<\!--.*-->[0-9]+.[0-9]+.[0-9]+" | grep -oE "[0-9]+.[0-9]+.[0-9]+")
     expectedTeamID="H7UGFBUGV6"
     ;;
