@@ -704,9 +704,9 @@ installFromPKG() {
         readPKGInstallPipe $pipe "$DIALOG_CMD_FILE" & installPipePID=$!
         printlog "listening to output of installer with pipe $pipe and command file $DIALOG_CMD_FILE on PID $installPipePID" DEBUG
 
-        pkgInstall=$(installer -verboseR -pkg "$archiveName" -tgt "$targetDir" 2>&1 | tee $pipe)
-        pkgInstallStatus=$pipestatus[1]
-            # because we are tee-ing the output, we want the pipe status of the first command in the chain, not the most recent one
+        pkgInstall=$(installer -verboseR -pkg "$archiveName" -tgt "$targetDir" 2>&1 | tee $pipe; exit $pipestatus[1])
+        pkgInstallStatus=$?
+            # lite: we want the installer's status, not tee's. pipestatus is only known inside the $( ), so pass it on from there
         killProcess $installPipePID
 
     else
@@ -730,7 +730,7 @@ installFromPKG() {
         installFromPKG
     fi
 
-    if [[ $pkginstallstatus -ne 0 ]] ; then
+    if [[ $pkgInstallStatus -ne 0 ]] ; then
     #if ! installer -pkg "$archiveName" -tgt "$targetDir" ; then
         cleanupAndExit 9 "Error installing $archiveName error:\n$logoutput" ERROR
     fi
